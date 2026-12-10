@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Road Rush NEON</title>
+<meta name="claude:search" content="Road Rush NEON is a dark neon 3D street racing game in the browser with an open world night city (downtown, industrial, suburbs, highway) and a career mode with street, drag and drift races, cash, reputation, car unlocks and upgrades. Bloom, motion blur, reflections and shadows. Keyboard or touch controls. Similar in spirit to Need for Speed.">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="c"></canvas>
+<div id="loader"><div><b>ROAD<span>RUSH</span> NEON</b><p>शहर बन रहा है…</p></div></div>
+
+<div id="hud" class="hide">
+ <canvas id="mini" width="300" height="180"></canvas>
+ <div id="zone">DOWNTOWN</div>
+ <div id="spd"><b id="kmh">0</b><small>KM/H</small></div>
+ <div id="nitroBar"><i id="nitroFill"></i></div>
+ <div id="raceInfo" class="hide"><div id="rA">1/4</div><div id="rB"></div><div id="rC">0:00.0</div></div>
+ <div id="arrow" class="hide">▲</div>
+ <div id="driftTxt" class="hide"></div>
+ <div id="count" class="hide"></div>
+ <div id="toast" class="hide"></div>
+ <div id="bar">
+  <button id="bGarage" title="गैराज">🚗</button>
+  <span id="bOpenOnly"><button id="bPrev">⟲</button><button id="bNext">⟳</button></span>
+  <span id="bCareerOnly" class="hide"><button id="bEvents">🏁</button></span>
+  <button id="bSet">⚙</button><button id="bExit">✕</button>
+ </div>
+ <div id="touch">
+  <button data-k="left">◀</button><button data-k="right">▶</button>
+  <button data-k="hb" class="sm">DRIFT</button>
+  <button data-k="brake">BRAKE</button><button data-k="gas">GAS</button><button data-k="nitro">NOS</button>
+ </div>
+</div>
+
+<div id="menu" class="screen">
+ <h1>ROAD<span>RUSH</span><em>NEON</em></h1><p class="tag">रात का शहर · दो मोड · एक गेम</p>
+ <div class="cards">
+  <button class="card o" id="mOpen"><b>🌃 ओपन वर्ल्ड</b><small>डाउनटाउन, इंडस्ट्रियल, सबर्ब और हाईवे। सारी कारें अनलॉक — चलते-चलते Q / E या ⟲ ⟳ से कार बदलो।</small></button>
+  <button class="card h" id="mCareer"><b>🏁 करियर</b><small>स्ट्रीट, ड्रैग और ड्रिफ्ट रेस जीतो। कैश और REP कमाओ, कारें अनलॉक करो, इंजन-टायर-नाइट्रो अपग्रेड करो।</small></button>
+ </div>
+ <button class="btn" id="mSet">⚙ ग्राफिक्स सेटिंग</button>
+ <div class="keys">W A S D / ऐरो चलाओ · Space = हैंडब्रेक/ड्रिफ्ट · Shift या N = नाइट्रो · मोबाइल पर स्क्रीन बटन</div>
+</div>
+
+<div id="garage" class="screen hide">
+ <div class="top"><button class="btn" id="gBack">← वापस</button><span id="gCash"></span></div>
+ <div class="panel">
+  <div class="nav"><button class="btn sq" id="gPrev">◀</button><h2 id="gName">Car</h2><span id="gCls" class="cls">D</span><button class="btn sq" id="gNext">▶</button></div>
+  <div id="gStats"></div><div id="gParts" class="hide"></div>
+  <button id="gAct">चुनो</button>
+ </div>
+</div>
+
+<div id="events" class="screen hide">
+ <div class="row"><button class="btn" id="eBack">← वापस</button><b id="eInfo"></b></div>
+ <div id="eList"></div>
+</div>
+
+<div id="results" class="screen hide mid">
+ <div class="panel c"><h2 id="rTitle"></h2><div id="rBody"></div>
+  <div class="row j"><button class="btn" id="rEvents">इवेंट्स</button><button class="btn" id="rRetry">फिर से</button><button class="btn pri" id="rFree">फ्री रोम</button></div></div>
+</div>
+
+<div id="settings" class="screen hide mid">
+ <div class="panel c"><h2>ग्राफिक्स</h2>
+  <div id="qBtns" class="row j"><button class="btn" data-q="0">Low</button><button class="btn" data-q="1">Medium</button><button class="btn" data-q="2">High</button></div>
+  <p class="note">Low: सिर्फ़ बेसिक रेंडर · Medium: ब्लूम + मोशन ब्लर + शैडो · High: + लाइव रिफ्लेक्शन, MSAA, HDR</p>
+  <button class="btn" id="sReset">करियर सेव रीसेट</button><br><br>
+  <button class="btn pri" id="sBack">ठीक है</button></div>
+</div>
+
+<script src="three.min.js"></script>
+<script src="Pass.js"></script><script src="MaskPass.js"></script><script src="CopyShader.js"></script>
+<script src="LuminosityHighPassShader.js"></script><script src="EffectComposer.js"></script>
+<script src="RenderPass.js"></script><script src="ShaderPass.js"></script><script src="UnrealBloomPass.js"></script>
+<script src="config.js"></script><script src="car.js"></script><script src="fx.js"></script>
+<script src="city.js"></script><script src="zones.js"></script><script src="physics.js"></script>
+<script src="career.js"></script><script src="ui.js"></script><script src="main.js"></script>
+</body></html>

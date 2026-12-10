@@ -1,0 +1,13 @@
+{
+  "appId": "com.hitesh.roadrushneon",
+  "appName": "Road Rush NEON",
+  "webDir": "www",
+  "backgroundColor": "#06070d",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#06070d"
+  }
+}
