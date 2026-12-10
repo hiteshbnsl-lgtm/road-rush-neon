@@ -45,6 +45,15 @@ jobs:
 
       - name: Capacitor sync
         run: npx cap sync android
-
       - name: Build debug APK
         working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: road-rush-neon-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
